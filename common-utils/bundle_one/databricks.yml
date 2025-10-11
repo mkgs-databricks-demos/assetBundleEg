@@ -11,7 +11,7 @@ include:
 sync:
   paths:
     - . # the default bundle root directory
-    - .. # 
+    - .. # allow references to files one path up from the bundle directory
 
 
 targets:

@@ -2,7 +2,7 @@ from typing import Optional
 
 # Methods:
 
-def miles_to_kilometers(miles):
+def miles_to_kilometers(miles: float) -> float:
 	"""
 	Converts miles to kilometers.
 
