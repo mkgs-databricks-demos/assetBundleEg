@@ -1,2 +1,2 @@
-# assetBundleEG
+# assetBundleEg
 Asset Bundle Examples
