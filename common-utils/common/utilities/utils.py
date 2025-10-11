@@ -1,5 +1,25 @@
 from typing import Optional
 
+# Methods:
+
+def miles_to_kilometers(miles):
+	"""
+	Converts miles to kilometers.
+
+	Args:
+		miles (float): The distance in miles.
+
+	Returns:
+		float: The distance in kilometers.
+	"""
+	# Multiply miles by the conversion factor to get kilometers
+	return miles * 1.60934
+
+
+#########################################################################
+
+# Classes:
+
 class Animal:
 	"""Represents an animal with a name, species, and optional age.
 	

@@ -1,0 +1,37 @@
+{
+  "source": "samples.nytaxi.trips"
+  ,"source_type": "view"
+  ,"target": "average_km_transported_animal"
+  ,"target_type": "table"
+  ,"transformations": [
+    {
+      "type": "selectExpr"
+      ,"expressions": [
+        "miles_to_kilometers(trip_distance) as trip_distance_km"
+        ,"shuffle(array('dog', 'cat', 'turtle'))[0] AS animal"
+      ]
+    }
+    ,{
+      "type": "aggregation"
+      ,"expressions": [
+        "avg(trip_distance_km) as avg_km"
+        ,"avg(trip_distance) as avg_miles"
+        ,"count(*) as trip_cnt"
+      ]
+      ,"groupBy": [
+        "dropoff_zip"
+        ,"animal"
+      ]
+    }
+    ,{
+      "type": "select"
+      ,"expressions": [
+        "animal"
+        ,"dropoff_zip"
+        ,"trip_cnt"
+        ,"avg_miles"
+        ,"avg_km"
+      ]
+    }
+  ]
+}
