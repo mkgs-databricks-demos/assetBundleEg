@@ -3,7 +3,7 @@
 resources:
   pipelines:
     bundle_two_etl:
-      name: bundle_two_etl
+      name: common-utils bundle_two_etl
       catalog: ${var.catalog}
       schema: ${resources.schemas.asset_bundle_eg_schema.name}
       serverless: true
