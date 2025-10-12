@@ -19,8 +19,12 @@ variables:
     description: The primary catalog to use for the project's resources to be deployed.  
   schema:
     description: The primaary schema to use for the project's resources to be deployed in the primary catalog. 
-  notifications:
+  notification_emails:
+    default: []
     description: The email addresses to use for failure notifications
+  notification_webhooks:
+    default: []
+    description: The webhook
   run_as_user:
     default: matthew.giglia@databricks.com
     description: The user that the workflows or other assets should run as, may typcially have ownership over the assets.  
@@ -80,7 +84,7 @@ targets:
     variables:
       catalog: dev
       schema: asset_bundle_eg
-      notifications: []
+      notification_emails: []
 
   test:
     # The default target uses 'mode: development' to create a development copy.
@@ -115,7 +119,7 @@ targets:
     variables:
       catalog: test
       schema: asset_bundle_eg
-      notifications: []
+      notification_emails: []
 
   prod:
     # The default target uses 'mode: development' to create a development copy.
@@ -148,5 +152,18 @@ targets:
         level: CAN_VIEW
     variables:
       catalog: prod
-      schema: default
-      notifications: []
+      schema: asset_bundle_eg
+      notification_emails: []
+
+
+
+
+
+
+
+
+
+
+
+
+
