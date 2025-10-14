@@ -8,5 +8,5 @@ from pyspark.sql.functions import col
 
 
 @dp.table
-def sample_trips_bundle_two():
+def common_utils_nyctaxi_trips():
     return spark.read.table("samples.nyctaxi.trips")
