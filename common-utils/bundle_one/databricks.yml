@@ -1,0 +1,169 @@
+# This is a Databricks asset bundle definition for bundle_one.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: bundle_one
+  uuid: e52ae5c5-4015-4cb0-99ff-4bd1b8ade098
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+sync:
+  paths:
+    - . # the default bundle root directory
+    - ../common # one level above the bundle's root directory and into the common directory (syncs all files from this directory)
+
+# Variable declarations. These variables are assigned in the targets below.
+variables:
+  catalog:
+    description: The primary catalog to use for the project's resources to be deployed.  
+  schema:
+    description: The primaary schema to use for the project's resources to be deployed in the primary catalog. 
+  notification_emails:
+    default: []
+    description: The email addresses to use for failure notifications
+  notification_webhooks:
+    default: []
+    description: The webhook
+  run_as_user:
+    default: matthew.giglia@databricks.com
+    description: The user that the workflows or other assets should run as, may typcially have ownership over the assets.  
+  serverless_environment_version: 
+    default: "4"
+    description: The Serverless Environment version to use with serverless workflows.  
+  tags_parentProject: 
+    default: assetBundleEg
+    description: The name of the parent project used for tagging deployed resources. 
+  tags_project:
+    default: common-utils
+    description: The name of the project/subproject used for tagging deployed resources.
+  tags_businessUnit: 
+    default: "Healthcare and Life Sciences"
+    description: The business or accounting unit assigned.  
+  tags_RemoveAfter: 
+    default: 2026-10-11
+    description: Date the resources may be destroyed safely.  Defaults to one year after deployment. 
+  tags_developer: 
+    default: matthew.giglia@databricks.com
+    description: Original developer or developers for Ops contacts
+  tags_requestedBy:
+    default: kiara.koeppen@databricks.com
+    description: Team, company or stakeholders that requested the project.  
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    presets:
+      name_prefix: '[${bundle.target} ${workspace.current_user.short_name}] '
+      source_linked_deployment: true
+      trigger_pause_status: PAUSED
+      jobs_max_concurrent_runs: 1
+      pipelines_development: true
+      tags:
+        parentProject: ${var.tags_parentProject}
+        project: ${var.tags_project}
+        businessUnit: ${var.tags_businessUnit}
+        requestedBy: ${var.tags_requestedBy}
+        developer: ${var.tags_developer}
+        RemoveAfter: ${var.tags_RemoveAfter}
+        env: ${bundle.target}
+    default: true
+    workspace:
+      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+    run_as:
+      user_name: ${var.run_as_user}
+    permissions:
+      - user_name: ${var.run_as_user}
+        level: CAN_MANAGE
+      - group_name: users
+        level: CAN_VIEW
+    variables:
+      catalog: dev
+      schema: asset_bundle_eg
+      notification_emails: []
+
+  test:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: production
+    presets:
+      name_prefix: '[${bundle.target}] '
+      source_linked_deployment: false
+      trigger_pause_status: PAUSED
+      jobs_max_concurrent_runs: 1
+      pipelines_development: false
+      tags:
+        parentProject: ${var.tags_parentProject}
+        project: ${var.tags_project}
+        businessUnit: ${var.tags_businessUnit}
+        requestedBy: ${var.tags_requestedBy}
+        developer: ${var.tags_developer}
+        RemoveAfter: ${var.tags_RemoveAfter}
+        env: ${bundle.target}
+    workspace:
+      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+      root_path: /Workspace/${bundle.target}/.bundle/${bundle.name}
+    run_as:
+      service_principal_name: b8921d5a-bf48-451e-86fb-561d026b7329
+    permissions:
+      - user_name: ${var.run_as_user}
+        level: CAN_RUN
+      - group_name: users
+        level: CAN_VIEW
+    variables:
+      catalog: test
+      schema: asset_bundle_eg
+      notification_emails: []
+
+  prod:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: production
+    presets:
+      source_linked_deployment: false
+      trigger_pause_status: UNPAUSED
+      jobs_max_concurrent_runs: 1
+      pipelines_development: false
+      tags:
+        parentProject: ${var.tags_parentProject}
+        project: ${var.tags_project}
+        businessUnit: ${var.tags_businessUnit}
+        requestedBy: ${var.tags_requestedBy}
+        developer: ${var.tags_developer}
+        RemoveAfter: ${var.tags_RemoveAfter}
+        env: ${bundle.target}
+    workspace:
+      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+      root_path: /Workspace/${bundle.target}/.bundle/${bundle.name}
+    run_as:
+      service_principal_name: 0ab13318-f064-41b4-a49a-0fd18ceb2d0f
+    permissions:
+      - user_name: ${var.run_as_user}
+        level: CAN_RUN
+      - group_name: users
+        level: CAN_VIEW
+    variables:
+      catalog: prod
+      schema: asset_bundle_eg
+      notification_emails: []
+
+
+
+
+
+
+
+
+
+
+
+
+
