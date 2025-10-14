@@ -15,6 +15,9 @@ sync:
 
 # Variable declarations. These variables are assigned in the targets below.
 variables:
+  workspace_host_url: 
+    default: https://dbc-e5684c0a-20fa.cloud.databricks.com
+    description: The Databricks Workspace Host URL to use if all targets are the same host, which is handy for use in Databricks Free Edition.  The targets below are all set to this workspace_host_url, change the default here to apply to each target automatically, or override the workspace host urls directly in each target below. 
   catalog:
     description: The primary catalog to use for the project's resources to be deployed.  
   schema:
@@ -73,7 +76,7 @@ targets:
         env: ${bundle.target}
     default: true
     workspace:
-      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+      host: ${var.workspace_host_url}
     run_as:
       user_name: ${var.run_as_user}
     permissions:
@@ -107,7 +110,7 @@ targets:
         RemoveAfter: ${var.tags_RemoveAfter}
         env: ${bundle.target}
     workspace:
-      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+      host: ${var.workspace_host_url}
       root_path: /Workspace/${bundle.target}/.bundle/${bundle.name}
     run_as:
       service_principal_name: b8921d5a-bf48-451e-86fb-561d026b7329
@@ -141,7 +144,7 @@ targets:
         RemoveAfter: ${var.tags_RemoveAfter}
         env: ${bundle.target}
     workspace:
-      host: https://dbc-e5684c0a-20fa.cloud.databricks.com
+      host: ${var.workspace_host_url}
       root_path: /Workspace/${bundle.target}/.bundle/${bundle.name}
     run_as:
       service_principal_name: 0ab13318-f064-41b4-a49a-0fd18ceb2d0f
