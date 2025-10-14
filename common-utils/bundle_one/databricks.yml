@@ -11,7 +11,7 @@ include:
 sync:
   paths:
     - . # the default bundle root directory
-    - ..
+    - .. # one level above the bundle's root directory 
 
 # Variable declarations. These variables are assigned in the targets below.
 variables:
