@@ -1,0 +1,5 @@
+resources:
+  schemas:
+    clinical_notes_schema:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
