@@ -1,0 +1,14 @@
+# The main pipeline for physician_dictation
+
+resources:
+  pipelines:
+    physician_dictation_etl:
+      name: physician_dictation_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      root_path: "."
+
+      libraries:
+        - glob:
+            include: transformations/**
